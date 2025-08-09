@@ -8,14 +8,18 @@ try {
     const n = data.keys.n;
 
     // Step 2: Build points array by converting each value from its base to decimal
-    let points = [];
-    for (let i = 1; i <= n; i++) {
-        const base = parseInt(data[i.toString()].base, 10);
-        const valueStr = data[i.toString()].value;
+    // Step 2: Build points array dynamically
+let points = [];
+Object.keys(data)
+    .filter(key => !isNaN(key)) // only numeric keys
+    .sort((a, b) => parseInt(a) - parseInt(b)) // sort by number
+    .forEach((key, index) => {
+        const base = parseInt(data[key].base, 10);
+        const valueStr = data[key].value;
         const decimalValue = parseInt(valueStr, base);
+        points.push({ x: parseInt(key), y: decimalValue });
+    });
 
-        points.push({ x: i, y: decimalValue });
-    }
 
     
 
